@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   useLoaderData,
@@ -18,8 +18,10 @@ function BookDetailsPage() {
   const { theme } = useTheme();
   const { t } = useSettings();
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
   const revalidator = useRevalidator();
   const navigate = useNavigate();
   const volumeCount = book.vols?.length ?? 0;
@@ -34,11 +36,18 @@ function BookDetailsPage() {
     [t("Publication year"), book.year],
   ];
 
-  const deleteBook = async () => {
-    if (!window.confirm(`Delete "${book.title}"? This cannot be undone.`)) {
-      return;
-    }
+  useEffect(() => {
+    const dialog = deleteDialogRef.current;
+    if (!dialog) return;
 
+    if (isDeleteDialogOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isDeleteDialogOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isDeleteDialogOpen]);
+
+  const deleteBook = async () => {
     setIsDeleting(true);
     setDeleteError("");
     try {
@@ -47,7 +56,7 @@ function BookDetailsPage() {
     } catch (error) {
       setDeleteError(
         error instanceof Error
-          ? error.message
+          ? t(error.message)
           : t("The book could not be deleted. Please try again."),
       );
     } finally {
@@ -74,7 +83,10 @@ function BookDetailsPage() {
             className="book-details-delete"
             type="button"
             aria-label={`${t("Delete book")}: ${book.title}`}
-            onClick={deleteBook}
+            onClick={() => {
+              setDeleteError("");
+              setIsDeleteDialogOpen(true);
+            }}
             disabled={isDeleting}
           >
             <span aria-hidden="true">🗑 </span>
@@ -82,11 +94,6 @@ function BookDetailsPage() {
           </button>
         </div>
       </div>
-      {deleteError && (
-        <p className="badge badge-ruby" role="alert">
-          {deleteError}
-        </p>
-      )}
       <article
         className={`border-grad-glass bgrad-jade book-details-card book-details-card--${theme} entry-widget`}
       >
@@ -155,6 +162,48 @@ function BookDetailsPage() {
           onUpdated={() => revalidator.revalidate()}
         />
       )}
+      <dialog
+        className="delete-book-dialog"
+        ref={deleteDialogRef}
+        aria-labelledby="delete-book-title"
+        aria-describedby="delete-book-description"
+        onCancel={(event) => {
+          event.preventDefault();
+          setIsDeleteDialogOpen(false);
+        }}
+      >
+        <h2 id="delete-book-title">{t("Delete book?")}</h2>
+        <p id="delete-book-description">
+          {t('Delete "{title}"? This cannot be undone.').replace(
+            "{title}",
+            book.title,
+          )}
+        </p>
+        {deleteError && (
+          <p className="delete-book-dialog__error" role="alert">
+            {deleteError}
+          </p>
+        )}
+        <div className="delete-book-dialog__actions">
+          <button
+            type="button"
+            className="delete-book-dialog__cancel"
+            autoFocus
+            disabled={isDeleting}
+            onClick={() => setIsDeleteDialogOpen(false)}
+          >
+            {t("Cancel")}
+          </button>
+          <button
+            type="button"
+            className="delete-book-dialog__confirm"
+            disabled={isDeleting}
+            onClick={deleteBook}
+          >
+            {isDeleting ? t("Deleting…") : t("Delete book")}
+          </button>
+        </div>
+      </dialog>
     </main>
   );
 }

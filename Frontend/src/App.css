@@ -31,6 +31,7 @@
   --app-accent: #527963;
   --app-accent-strong: #365d49;
   --app-gold: #ad9054;
+  --app-focus: #244f37;
   --app-heading-gradient: linear-gradient(110deg, #365d49 5%, #75815b 58%, #ad9054 100%);
   --app-shadow: 0 12px 32px rgba(48, 57, 43, 0.08);
 
@@ -72,6 +73,7 @@
   --app-accent: #a9bea0;
   --app-accent-strong: #d6e0c8;
   --app-gold: #d2bd83;
+  --app-focus: #f0d99a;
   --app-heading-gradient: linear-gradient(110deg, #c8d6b7 5%, #a9bea0 58%, #d2bd83 100%);
   --app-shadow: 0 14px 36px rgba(5, 14, 10, 0.24);
 }
@@ -85,7 +87,7 @@
     .book-details-edit,
     .book-details-delete
   ):focus-visible {
-  outline: 2px solid var(--jade-400);
+  outline: 3px solid var(--app-focus);
   outline-offset: 3px;
 }
 
@@ -99,6 +101,17 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+
+@media (forced-colors: active) {
+  .app-header__brand span,
+  .books-page__title,
+  .book-details-card__title,
+  .route-error__title {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 /* ---------- 2. HEADER, THEME SWITCH, MENU ---------- */
@@ -132,6 +145,8 @@
 
 .language-switch {
   display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
@@ -147,6 +162,7 @@
 }
 
 .language-switch select {
+  min-height: 36px;
   max-width: 118px;
   padding: 3px 2px;
   border: 0;
@@ -220,8 +236,8 @@
 }
 
 .theme-switch__option {
-  width: 34px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -471,8 +487,8 @@
 }
 
 .book-filters__clear-search {
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: var(--app-surface-raised);
@@ -515,7 +531,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 38px;
+  min-height: 44px;
   margin: 0;
   padding: 7px 9px;
   border: 1px solid var(--app-outline);
@@ -817,8 +833,8 @@
 
 .new-book-dialog__close {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid var(--app-outline);
@@ -1074,6 +1090,7 @@
 }
 
 .new-book-form__cancel {
+  min-height: 44px;
   padding: 10px 16px;
   border: 1px solid var(--app-outline);
   border-radius: 9px;
@@ -1123,6 +1140,8 @@
 
 .book-details-back {
   display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
   align-items: center;
   gap: 8px;
   padding: 8px;
@@ -1141,6 +1160,8 @@
 .book-details-edit,
 .book-details-delete {
   display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
   align-items: center;
   gap: 7px;
   padding: 8px 12px;
@@ -1169,6 +1190,76 @@
 
 .book-details-delete:hover {
   border-color: var(--red);
+}
+
+.delete-book-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 32px));
+  padding: 26px;
+  border: 1px solid var(--app-outline);
+  border-radius: 16px;
+  background: var(--app-surface);
+  color: var(--app-heading);
+  box-shadow: var(--app-shadow);
+}
+
+.delete-book-dialog::backdrop {
+  background: rgba(5, 12, 9, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.delete-book-dialog h2 {
+  margin: 0 0 10px;
+  color: var(--app-heading);
+  font-size: 1.35rem;
+}
+
+.delete-book-dialog p {
+  overflow-wrap: anywhere;
+}
+
+.delete-book-dialog__error {
+  margin-top: 14px;
+  color: var(--red);
+}
+
+.delete-book-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.delete-book-dialog__actions button {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--app-outline);
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.delete-book-dialog__cancel {
+  background: var(--app-surface);
+  color: var(--app-heading);
+}
+
+.delete-book-dialog__confirm {
+  border-color: var(--red) !important;
+  background: var(--red);
+  color: var(--ivory);
+}
+
+.delete-book-dialog__actions button:focus-visible {
+  outline: 3px solid var(--app-focus);
+  outline-offset: 3px;
+}
+
+.delete-book-dialog__actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .book-details-card {
@@ -1387,8 +1478,8 @@
   position: absolute;
   inset-inline-end: 10px;
   bottom: 10px;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   font-size: 1.25rem;
 }
@@ -1405,8 +1496,8 @@
 }
 
 .book-image-carousel__controls button {
-  width: 34px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   font-size: 1.25rem;
 }
@@ -1419,7 +1510,7 @@
 
 .book-image-carousel__expand:focus-visible,
 .book-image-carousel__controls button:focus-visible {
-  outline: 2px solid var(--jade-400);
+  outline: 3px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -1479,8 +1570,8 @@
 }
 
 .image-popup__btn {
-  min-width: 40px;
-  min-height: 38px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 12px;
   border: 1px solid color-mix(in srgb, var(--app-gold) 55%, transparent);
   border-radius: 8px;
@@ -1508,7 +1599,7 @@
 }
 
 .image-popup__btn:focus-visible {
-  outline: 2px solid var(--jade-400);
+  outline: 3px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -1605,7 +1696,7 @@
 
 .qr-settings__fields input {
   width: 44px;
-  height: 32px;
+  height: 44px;
   padding: 2px;
   border: 1px solid var(--app-outline);
   border-radius: 7px;
@@ -1677,6 +1768,25 @@
 .qr-print-area__toolbar h2 span {
   color: var(--app-muted);
   font-weight: 500;
+}
+
+.qr-print-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid var(--app-outline);
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-muted);
+  font-size: 0.88rem;
+}
+
+.qr-print-status .btn {
+  min-height: 44px;
 }
 
 .qr-card-grid {
@@ -1820,7 +1930,7 @@
 
 /* Buttons keep the jade.css look; only the focus ring uses the app heading colour */
 .app-shell :is(.btn, [class*="btn-"]):focus-visible {
-  outline: 2px solid var(--app-heading);
+  outline: 3px solid var(--app-focus);
   outline-offset: 3px;
 }
 
@@ -1936,28 +2046,13 @@
   }
 
   .language-switch select {
-    max-width: 76px;
+    max-width: 82px;
     font-size: 0.68rem;
   }
 
-  .theme-switch {
-    gap: 0;
-    padding: 2px;
-  }
-
-  .theme-switch__option {
-    width: 29px;
-    height: 28px;
-  }
-
-  .theme-image {
-    max-width: 19px;
-    max-height: 19px;
-  }
-
   .app-menu-toggle {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     margin-inline-start: 0;
   }
 
@@ -2042,7 +2137,7 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 460px) {
   .app-header__brand span {
     position: absolute;
     width: 1px;
@@ -2083,6 +2178,10 @@
   }
 
   .qr-print-area__toolbar {
+    display: none !important;
+  }
+
+  .qr-print-status {
     display: none !important;
   }
 

@@ -374,7 +374,9 @@ function NewBookDialog({ onClose, onSaved, editBookId }: NewBookDialogProps) {
       const missingField = requiredFields.find(([, value]) => !value.trim());
 
       if (missingField) {
-        setError(`{field} is required.`.replace("{field}", missingField[0]));
+        setError(
+          t("{field} is required.").replace("{field}", t(missingField[0])),
+        );
         return;
       }
 

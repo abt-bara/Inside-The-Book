@@ -331,6 +331,14 @@
     "en": "Delete book",
     "ar": "حذف الكتاب"
   },
+  "Delete book?": {
+    "en": "Delete book?",
+    "ar": "هل تريد حذف الكتاب؟"
+  },
+  "Delete \"{title}\"? This cannot be undone.": {
+    "en": "Delete \"{title}\"? This cannot be undone.",
+    "ar": "هل تريد حذف «{title}»؟ لا يمكن التراجع عن هذا الإجراء."
+  },
   "Deleting…": {
     "en": "Deleting…",
     "ar": "جارٍ الحذف…"
@@ -370,6 +378,22 @@
   "Printed books could not all be marked as existing: {details}": {
     "en": "Printed books could not all be marked as existing: {details}",
     "ar": "تعذر تحديث حالة الطباعة لبعض الكتب: {details}"
+  },
+  "Some books could not be marked as printed: {details}": {
+    "en": "Some books could not be marked as printed: {details}",
+    "ar": "تعذر تحديد بعض الكتب كمطبوعة: {details}"
+  },
+  "Printing does not change book status. After printing, mark these books as printed if appropriate.": {
+    "en": "Printing does not change book status. After printing, mark these books as printed if appropriate.",
+    "ar": "لا تؤدي الطباعة إلى تغيير حالة الكتب. بعد الطباعة، حدّد هذه الكتب كمطبوعة إذا كان ذلك مناسباً."
+  },
+  "Mark {count} books as printed": {
+    "en": "Mark {count} books as printed",
+    "ar": "تحديد {count} كتب كمطبوعة"
+  },
+  "Mark one book as printed": {
+    "en": "Mark one book as printed",
+    "ar": "تحديد كتاب واحد كمطبوع"
   },
   "Updating print status…": {
     "en": "Updating print status…",
@@ -538,6 +562,10 @@
   "The first image could not be cropped.": {
     "en": "The first image could not be cropped.",
     "ar": "تعذر قص الصورة الأولى."
+  },
+  "Image cropping is unavailable.": {
+    "en": "Image cropping is unavailable.",
+    "ar": "قص الصور غير متاح."
   },
   "The book data has not loaded yet. Please try again.": {
     "en": "The book data has not loaded yet. Please try again.",

@@ -1,9 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+# Configuration files
+
 from api_config import API_CONFIG
 from config import settings
-from db import engine
+
+# App routes
+
 from routers import books, login
 
 app = FastAPI(debug=settings.debug)

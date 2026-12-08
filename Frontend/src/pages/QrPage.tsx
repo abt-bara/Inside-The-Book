@@ -114,6 +114,7 @@ function QrPage() {
     () => filterBooks(books, filters),
     [books, filters],
   );
+  const newQrBooks = qrCards?.filter(({ book }) => book.new) ?? [];
 
   function updateSettings(
     field: keyof QrStyleSettings,
@@ -201,25 +202,28 @@ function QrPage() {
     }
   }
 
-  async function printQrCodes() {
-    if (!qrCards?.length || isUpdatingPrintStatus) return;
+  function printQrCodes() {
+    if (!qrCards?.length) return;
+
+    window.print();
+  }
+
+  async function markPrintedBooks() {
+    if (newQrBooks.length === 0 || isUpdatingPrintStatus) return;
 
     setPrintStatusError("");
-    window.print();
-
-    const newBooks = qrCards.filter(({ book }) => book.new);
-    if (newBooks.length === 0) return;
-
     setIsUpdatingPrintStatus(true);
     try {
       const results = await Promise.allSettled(
-        newBooks.map(({ book }) => userServices.updateBook(book.id, { new: false })),
+        newQrBooks.map(({ book }) =>
+          userServices.updateBook(book.id, { new: false }),
+        ),
       );
       const updatedIds = new Set<number>();
       const failures: string[] = [];
 
       results.forEach((result, index) => {
-        const book = newBooks[index].book;
+        const book = newQrBooks[index].book;
         if (result.status === "fulfilled") {
           updatedIds.add(book.id);
         } else {
@@ -244,7 +248,7 @@ function QrPage() {
 
       if (failures.length > 0) {
         setPrintStatusError(
-          t("Printed books could not all be marked as existing: {details}").replace(
+          t("Some books could not be marked as printed: {details}").replace(
             "{details}",
             failures.join("; "),
           ),
@@ -392,11 +396,30 @@ function QrPage() {
               className="btn btn-gold-shine"
               type="button"
               onClick={printQrCodes}
-              disabled={qrCards.length === 0 || isUpdatingPrintStatus}
+              disabled={qrCards.length === 0}
             >
-              {isUpdatingPrintStatus ? t("Updating print status…") : t("Print QR codes")}
+              {t("Print QR codes")}
             </button>
           </div>
+          {newQrBooks.length > 0 && (
+            <div className="qr-print-status">
+              <p>{t("Printing does not change book status. After printing, mark these books as printed if appropriate.")}</p>
+              <button
+                className="btn btn-jade"
+                type="button"
+                onClick={markPrintedBooks}
+                disabled={isUpdatingPrintStatus}
+              >
+                {isUpdatingPrintStatus
+                  ? t("Updating print status…")
+                  : t(
+                      newQrBooks.length === 1
+                        ? "Mark one book as printed"
+                        : "Mark {count} books as printed",
+                    ).replace("{count}", String(newQrBooks.length))}
+              </button>
+            </div>
+          )}
           {printStatusError && (
             <p className="qr-page__error" role="alert">{printStatusError}</p>
           )}
